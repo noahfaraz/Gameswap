@@ -1,0 +1,17 @@
+﻿using Microsoft.EntityFrameworkCore;
+using GameSwap.Models;
+
+namespace GameSwap.Data
+{
+    public class GameSwapContext : DbContext
+    {
+        public GameSwapContext(DbContextOptions<GameSwapContext> options)
+            : base(options)
+        {
+        }
+
+        public DbSet<User> Users { get; set; }
+        public DbSet<Game> Games { get; set; }
+        public DbSet<Review> Reviews { get; set; }
+    }
+}

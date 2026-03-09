@@ -1,0 +1,36 @@
+﻿@{
+    var gameID = (int)ViewBag.GameID;
+}
+
+<div style="padding:20px;">
+    <h2>Write a Review</h2>
+
+    <form method="post">
+        <input type="hidden" name="GameID" value="@gameID" />
+        <input type="hidden" name="UserID" value="@Context.Session.GetInt32("UserID")" />s
+        <div style="margin:10px 0;">
+            <label>Your Rating</label><br />
+            <select name="Rating" style="padding:8px; margin-top:5px;">
+                <option value="1">⭐ 1 - Poor</option>
+                <option value="2">⭐⭐ 2 - Fair</option>
+                <option value="3">⭐⭐⭐ 3 - Good</option>
+                <option value="4">⭐⭐⭐⭐ 4 - Great</option>
+                <option value="5">⭐⭐⭐⭐⭐ 5 - Excellent</option>
+            </select>
+        </div>
+
+        <div style="margin:10px 0;">
+            <label>Your Review</label><br />
+            <textarea name="ReviewText" rows="5" cols="40"
+                      style="padding:8px; margin-top:5px;"
+                      placeholder="Write your review here..."></textarea>
+        </div>
+
+        <button type="submit"
+                style="padding:8px 16px; background:blue; color:white; border:none; border-radius:5px; cursor:pointer;">
+            Submit Review
+        </button>
+    </form>
+
+    <a href="/Reviews/Game/@gameID" style="display:inline-block; margin-top:10px;">Back to Reviews</a>
+</div>

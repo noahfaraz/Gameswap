@@ -1,0 +1,52 @@
+﻿@model List<GameSwap.Models.Game>
+
+<h2>All Games</h2>
+
+@if (Context.Session.GetString("Role") == "Admin")
+{
+    <a asp-action="Add">+ Add New Game</a>
+}
+
+<div style="display:flex; flex-wrap:wrap; gap:20px; margin-top:20px;">
+    @foreach (var game in Model)
+    {
+        <div style="border:1px solid #ccc; border-radius:10px; width:200px; padding:10px; text-align:center; cursor:pointer;"
+             onclick="window.location='/Reviews/Game/@game.GameID'">
+
+            @if (game.ImagePath != null)
+            {
+                <img src="@game.ImagePath" style="width:100%; height:150px; object-fit:cover; border-radius:8px;" />
+            }
+            else
+            {
+                <div style="width:100%; height:150px; background:#eee; border-radius:8px; display:flex; align-items:center; justify-content:center;">
+                    No Image
+                </div>
+            }
+
+            <h3 style="font-size:16px; margin:8px 0;">@game.Title</h3>
+            <p style="font-size:12px; color:gray;">@game.Platform</p>
+            <div style="color:gold; font-size:20px;">
+                @{
+                    var ratings = ViewBag.Ratings as Dictionary<int, double>;
+                    double avgRating = ratings != null && ratings.ContainsKey(game.GameID)
+                    ? ratings[game.GameID] : 0;
+                }
+                @for (int i = 1; i <= 5; i++)
+                {
+                    if (i <= avgRating)
+                    {
+                        <span>⭐</span>
+                    }
+                    else
+                    {
+                        <span>☆</span>
+                    }
+                }
+                <span style="font-size:12px; color:gray;">(@avgRating)</span>
+            </div>
+
+            <button style="margin-top:8px; padding:5px 10px; cursor:pointer;">View Reviews</button>
+        </div>
+    }
+</div>

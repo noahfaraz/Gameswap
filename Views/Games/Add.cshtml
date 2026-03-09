@@ -1,0 +1,29 @@
+﻿@model GameSwap.Models.Game
+
+<h2>Add a Game</h2>
+
+<form method="post" enctype="multipart/form-data">
+    <div>
+        <label>Title</label>
+        <input asp-for="Title" type="text" />
+    </div>
+    <div>
+        <label>Genre</label>
+        <input asp-for="Genre" type="text" />
+    </div>
+    <div>
+        <label>Platform</label>
+        <input asp-for="Platform" type="text" />
+    </div>
+    <div>
+        <label>Description</label>
+        <textarea asp-for="Description"></textarea>
+    </div>
+    <div>
+        <label>Game Image</label>
+        <input type="file" name="imageFile" accept="image/*" />
+    </div>
+    <button type="submit">Add Game</button>
+</form>
+
+<a asp-action="Index">Back to Games</a>
