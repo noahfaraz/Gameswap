@@ -1,8 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using GameSwap.Data;
-using GameSwap.Models;
+using gameshare.Models;
 
-namespace GameSwap.Controllers
+namespace gameshare.Controllers
 {
     public class GamesController : Controller
     {

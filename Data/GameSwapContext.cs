@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using GameSwap.Models;
+using gameshare.Models;
 
 namespace GameSwap.Data
 {

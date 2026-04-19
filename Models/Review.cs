@@ -1,4 +1,4 @@
-﻿namespace GameSwap.Models
+﻿namespace gameshare.Models
 {
     public class Review
     {

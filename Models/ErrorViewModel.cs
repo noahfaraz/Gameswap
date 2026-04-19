@@ -1,7 +1,7 @@
 namespace gameshare.Models
 {
-    public class ErrorViewModel
-    {
+    public class ErrorViewModel //automatically made 
+    { 
         public string? RequestId { get; set; }
 
         public bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
