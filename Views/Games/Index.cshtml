@@ -10,293 +10,237 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GameSphere | Games</title>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
 
-        :root {
-            --neon-cyan: #00f5ff;
-            --neon-pink: #ff006e;
-            --neon-purple: #7b00ff;
-            --dark-bg: #050510;
-            --card-bg: rgba(10, 10, 30, 0.9);
-        }
+            :root {
+                --neon-cyan: #00f5ff;
+                --neon-pink: #ff006e;
+                --neon-purple: #7b00ff;
+                --dark-bg: #050510;
+                --card-bg: rgba(10,10,30,.9);
+            }
 
-        body {
-            background-color: var(--dark-bg);
-            font-family: 'Rajdhani', sans-serif;
-            min-height: 100vh;
-            color: white;
-            overflow-x: hidden;
-        }
+            body {
+                background: var(--dark-bg);
+                font-family: 'Rajdhani',sans-serif;
+                color: white;
+                min-height: 100vh;
+                overflow-x: hidden;
+            }
 
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background-image: linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
-            background-size: 50px 50px;
-            animation: gridMove 20s linear infinite;
-            z-index: 0;
-            pointer-events: none;
-        }
+                body::before {
+                    content: '';
+                    position: fixed;
+                    inset: 0;
+                    background-image: linear-gradient(rgba(0,245,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,245,255,.03) 1px, transparent 1px);
+                    background-size: 50px 50px;
+                    animation: gridMove 20s linear infinite;
+                    z-index: 0;
+                }
 
-        @@keyframes gridMove {
-            0% { transform: translateY(0); }
-            100% { transform: translateY(50px); }
-        }
+            @@keyframes gridMove {
+                0% {
+                    transform: translateY(0);
+                }
 
-        .orb { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.15; z-index: 0; animation: orbFloat 8s ease-in-out infinite; pointer-events: none; }
-        .orb-1 { width: 400px; height: 400px; background: var(--neon-cyan); top: -100px; left: -100px; }
-        .orb-2 { width: 300px; height: 300px; background: var(--neon-pink); bottom: -80px; right: -80px; animation-delay: 3s; }
+                100% {
+                    transform: translateY(50px);
+                }
+            }
 
-        @@keyframes orbFloat {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(20px, -20px) scale(1.1); }
-        }
+            .orb {
+                position: fixed;
+                border-radius: 50%;
+                filter: blur(80px);
+                opacity: .15;
+                z-index: 0;
+            }
 
-        .scanline {
-            position: fixed;
-            inset: 0;
-            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
-            pointer-events: none;
-            z-index: 999;
-        }
+            .orb-1 {
+                width: 400px;
+                height: 400px;
+                background: var(--neon-cyan);
+                top: -100px;
+                left: -100px;
+            }
 
-        .navbar {
-            position: relative;
-            z-index: 10;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 40px;
-            border-bottom: 1px solid rgba(0, 245, 255, 0.1);
-            background: rgba(5, 5, 16, 0.8);
-            backdrop-filter: blur(10px);
-        }
+            .orb-2 {
+                width: 300px;
+                height: 300px;
+                background: var(--neon-pink);
+                bottom: -80px;
+                right: -80px;
+            }
 
-        .navbar-brand {
-            font-family: 'Orbitron', monospace;
-            font-size: 20px;
-            font-weight: 900;
-            letter-spacing: 4px;
-            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-decoration: none;
-        }
+            .navbar {
+                position: relative;
+                z-index: 10;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px 40px;
+                border-bottom: 1px solid rgba(0,245,255,.1);
+                background: rgba(5,5,16,.8);
+                backdrop-filter: blur(10px);
+            }
 
-        .navbar-links { display: flex; gap: 30px; list-style: none; }
+            .navbar-brand {
+                font-family: 'Orbitron',monospace;
+                font-size: 20px;
+                font-weight: 900;
+                letter-spacing: 4px;
+                text-decoration: none;
+                color: var(--neon-cyan);
+            }
 
-        .navbar-links a {
-            color: rgba(0, 245, 255, 0.6);
-            text-decoration: none;
-            font-size: 12px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            font-weight: 600;
-            transition: color 0.3s ease;
-        }
+            .navbar-links {
+                list-style: none;
+                display: flex;
+                gap: 28px;
+            }
 
-        .navbar-links a:hover {
-            color: var(--neon-cyan);
-            text-shadow: 0 0 10px rgba(0, 245, 255, 0.5);
-        }
+                .navbar-links a {
+                    color: rgba(0,245,255,.7);
+                    text-decoration: none;
+                    font-size: 12px;
+                    letter-spacing: 3px;
+                    text-transform: uppercase;
+                    transition: .3s;
+                }
 
-        .content {
-            position: relative;
-            z-index: 1;
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 60px 40px;
-        }
+                    .navbar-links a:hover {
+                        color: var(--neon-cyan);
+                    }
 
-        .page-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 40px;
-        }
+            .content {
+                position: relative;
+                z-index: 1;
+                max-width: 1100px;
+                margin: auto;
+                padding: 60px 40px;
+            }
 
-        .page-title {
-            font-family: 'Orbitron', monospace;
-            font-size: 1.2rem;
-            font-weight: 700;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            color: var(--neon-cyan);
-            border-left: 3px solid var(--neon-pink);
-            padding-left: 14px;
-        }
+            .page-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 40px;
+            }
 
-        .btn-add {
-            padding: 12px 24px;
-            background: transparent;
-            border: 1px solid var(--neon-pink);
-            color: var(--neon-pink);
-            font-family: 'Orbitron', monospace;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            text-decoration: none;
-            border-radius: 2px;
-            transition: all 0.3s ease;
-            display: inline-block;
-        }
+            .page-title {
+                font-family: 'Orbitron',monospace;
+                color: var(--neon-cyan);
+                letter-spacing: 4px;
+                text-transform: uppercase;
+            }
 
-        .btn-add:hover {
-            background: var(--neon-pink);
-            color: var(--dark-bg);
-            box-shadow: 0 0 20px rgba(255, 0, 110, 0.4);
-        }
+            .btn-add {
+                padding: 12px 24px;
+                border: 1px solid var(--neon-pink);
+                color: var(--neon-pink);
+                text-decoration: none;
+            }
 
-        .games-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
+            .games-grid {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
 
-        .game-card {
-            width: 200px;
-            background: var(--card-bg);
-            border: 1px solid rgba(0, 245, 255, 0.1);
-            border-radius: 4px;
-            padding: 12px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(10px);
-        }
+            .game-card {
+                width: 200px;
+                background: var(--card-bg);
+                border: 1px solid rgba(0,245,255,.1);
+                padding: 12px;
+                cursor: pointer;
+            }
 
-        .game-card:hover {
-            border-color: var(--neon-cyan);
-            box-shadow: 0 0 20px rgba(0, 245, 255, 0.15);
-            transform: translateY(-4px);
-        }
+                .game-card img {
+                    width: 100%;
+                    height: 150px;
+                    object-fit: cover;
+                    margin-bottom: 10px;
+                }
 
-        .game-card img {
-            width: 100%;
-            height: 150px;
-            object-fit: cover;
-            border-radius: 2px;
-            margin-bottom: 10px;
-        }
+            .no-image {
+                width: 100%;
+                height: 150px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: #111;
+                margin-bottom: 10px;
+            }
 
-        .game-card .no-image {
-            width: 100%;
-            height: 150px;
-            background: rgba(0, 245, 255, 0.03);
-            border: 1px solid rgba(0, 245, 255, 0.1);
-            border-radius: 2px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: rgba(255,255,255,0.2);
-            font-size: 0.8rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-        }
+            .game-card h3 {
+                font-size: .8rem;
+                margin-bottom: 8px;
+            }
 
-        .game-card h3 {
-            font-family: 'Orbitron', monospace;
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            color: white;
-            margin-bottom: 6px;
-        }
+            .platform {
+                color: rgba(0,245,255,.6);
+                margin-bottom: 8px;
+            }
 
-        .game-card .platform {
-            font-size: 0.72rem;
-            color: rgba(0, 245, 255, 0.4);
-            letter-spacing: 1px;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-        }
+            .stars {
+                color: gold;
+                margin-bottom: 6px;
+            }
 
-        .game-card .stars {
-            font-size: 1rem;
-            color: gold;
-            margin-bottom: 4px;
-        }
+            .rating-num {
+                color: #999;
+                margin-bottom: 10px;
+            }
 
-        .game-card .rating-num {
-            font-size: 0.75rem;
-            color: rgba(255,255,255,0.3);
-            letter-spacing: 1px;
-            margin-bottom: 10px;
-        }
+            .btn-reviews {
+                width: 100%;
+                padding: 8px;
+                border: 1px solid var(--neon-cyan);
+                background: transparent;
+                color: var(--neon-cyan);
+                cursor: pointer;
+            }
 
-        .btn-reviews {
-            width: 100%;
-            padding: 8px;
-            background: transparent;
-            border: 1px solid var(--neon-cyan);
-            color: var(--neon-cyan);
-            font-family: 'Orbitron', monospace;
-            font-size: 9px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            cursor: pointer;
-            border-radius: 2px;
-            transition: all 0.3s ease;
-        }
+            .footer {
+                text-align: center;
+                padding: 30px;
+                color: #777;
+            }
 
-        .btn-reviews:hover {
-            background: var(--neon-cyan);
-            color: var(--dark-bg);
-            box-shadow: 0 0 15px rgba(0, 245, 255, 0.3);
-        }
-
-        .empty-state {
-            width: 100%;
-            padding: 60px;
-            text-align: center;
-            color: rgba(255,255,255,0.2);
-            font-size: 0.85rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            background: var(--card-bg);
-            border: 1px solid rgba(0, 245, 255, 0.1);
-            border-radius: 4px;
-        }
-
-        .footer {
-            position: relative;
-            z-index: 1;
-            text-align: center;
-            padding: 30px;
-            border-top: 1px solid rgba(0, 245, 255, 0.1);
-            color: rgba(255,255,255,0.2);
-            font-size: 0.8rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-top: 40px;
-        }
-
-        .footer a { color: var(--neon-pink); text-decoration: none; }
+                .footer a {
+                    color: var(--neon-pink);
+                    text-decoration: none;
+                }
     </style>
 </head>
+
 <body>
-    <div class="scanline"></div>
+
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
 
     <nav class="navbar">
         <a class="navbar-brand" href="/Home/Index">GAMESPHERE</a>
+
         <ul class="navbar-links">
             <li><a href="/Home/Index">Home</a></li>
             <li><a href="/Games/Index">Games</a></li>
-            <li><a href="/Account/Login">Logout</a></li>
+            <li><a href="/Profile/Index">Profile</a></li>
+            <li><a href="/Account/Logout">Logout</a></li>
         </ul>
     </nav>
 
     <div class="content">
+
         <div class="page-header">
             <div class="page-title">All Games</div>
+
             @if (Context.Session.GetString("Role") == "Admin")
             {
                 <a asp-action="Add" class="btn-add">+ Add New Game</a>
@@ -304,11 +248,14 @@
         </div>
 
         <div class="games-grid">
+
             @if (Model != null && Model.Count > 0)
             {
                 @foreach (var game in Model)
                 {
-                    <div class="game-card" onclick="window.location='/Reviews/Game/@game.GameID'">
+                    <div class="game-card"
+                         onclick="window.location='/Reviews/Game/@game.GameID'">
+
                         @if (game.ImagePath != null)
                         {
                             <img src="@game.ImagePath" alt="@game.Title" />
@@ -317,34 +264,51 @@
                         {
                             <div class="no-image">No Image</div>
                         }
+
                         <h3>@game.Title</h3>
                         <p class="platform">@game.Platform</p>
+
                         <div class="stars">
                             @{
                                 var ratings = ViewBag.Ratings as Dictionary<int, double>;
-                                double avgRating = ratings != null && ratings.ContainsKey(game.GameID)
-                                    ? ratings[game.GameID] : 0;
+                                double avgRating = ratings != null &&
+                                                   ratings.ContainsKey(game.GameID)
+                                                   ? ratings[game.GameID] : 0;
                             }
+
                             @for (int i = 1; i <= 5; i++)
                             {
-                                if (i <= avgRating) { <span>⭐</span> }
-                                else { <span style="color:#333;">☆</span> }
+                                if (i <= avgRating)
+                                {
+                                    <span>⭐</span>
+                                }
+                                else
+                                {
+                                    <span style="color:#333;">☆</span>
+                                }
                             }
                         </div>
+
                         <p class="rating-num">(@avgRating)</p>
-                        <button class="btn-reviews">View Reviews</button>
+
+                        <button class="btn-reviews">
+                            View Reviews
+                        </button>
+
                     </div>
                 }
             }
             else
             {
-                <div class="empty-state">No games listed yet</div>
+                <p>No games found.</p>
             }
+
         </div>
+
     </div>
 
     <footer class="footer">
-        &copy; 2026 GameSphere. All rights reserved. |
+        &copy; 2026 GameSphere |
         <a href="/Home/Privacy">Privacy</a>
     </footer>
 
