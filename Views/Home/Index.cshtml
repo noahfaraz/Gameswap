@@ -1,7 +1,6 @@
 ﻿@{
     Layout = null;
 }
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -352,9 +351,14 @@
         <ul class="navbar-links">
             <li><a href="/Home/Index">Home</a></li>
             <li><a href="/Games/Index">Games</a></li>
-            <li><a href="/Account/Login">Logout</a></li>
+            <li><a href="/Profile/Index">Profile</a></li>
+            <li><a href="/Account/Logout">Logout</a></li>
+       </ul>
+
+            
         </ul>
     </nav>
+
 
     <div class="content">
 
@@ -363,7 +367,6 @@
             <p>Review games. Trade locally. Connect with gamers.</p>
             <div class="hero-buttons">
                 <a href="/Games/Index" class="btn-primary">Browse Games</a>
-                <a href="/Account/Register" class="btn-secondary">Join Now</a>
             </div>
         </div>
 
@@ -373,7 +376,7 @@
                 <div class="stat-label">Games Listed</div>
             </div>
             <div class="stat-card">
-                <div class="stat-number">@(ViewBag.TotalReviews ?? 0)</div>
+                <div class="stat-number">@(ViewBag.TotalReviews?? 0 )</div>
                 <div class="stat-label">Reviews Posted</div>
             </div>
             <div class="stat-card">
@@ -381,7 +384,7 @@
                 <div class="stat-label">Members</div>
             </div>
             <div class="stat-card">
-                <div class="stat-number">@(ViewBag.TotalTrades ?? 0)</div>
+                <div class="stat-number">@(ViewBag.TotalTrades?? 0 )</div>
                 <div class="stat-label">Active Trades</div>
             </div>
         </div>

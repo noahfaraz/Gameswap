@@ -1,13 +1,9 @@
 ﻿@model List<gameshare.Models.Review>
-
 @{
-    Layout = null;
-
-    var game = ViewBag.Game as GameSwap.Models.Game;
-    var avgRating = (double)ViewBag.AverageRating;
-    var reviewsWithUsers = ViewBag.Reviews as IEnumerable<dynamic>;
+    var game = ViewBag.Game as gameshare.Models.Game;
+    var avgRating = (double)(ViewBag.AverageRating ?? 0.0);
+    var reviewsWithUsers = ViewBag.Reviews as List<gameshare.Models.ReviewViewModel>;
 }
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -274,7 +270,7 @@
                 <div class="rating">
                     @for (int i = 1; i <= 5; i++)
                     {
-                        if (i <= avgRating)
+                        if (i <=avgRating)
                         {
                             <span>⭐</span>
                         }
@@ -284,9 +280,9 @@
                         }
                     }
 
-                    <span style="font-size:1rem;color:#aaa;">
-                        (@avgRating / 5)
-                    </span>
+                    @* <span style="font-size:1rem;color:#aaa;">
+                        (@@avgRating / 5)
+                    </span> *@
                 </div>
 
                 <div class="actions">
@@ -314,39 +310,31 @@
 
         @if (reviewsWithUsers == null || !reviewsWithUsers.Any())
         {
-            <div class="empty">No reviews yet. Be the first to review.</div>
+            <p>No reviews yet. Be the first to review!</p>
         }
         else
         {
             @foreach (var item in reviewsWithUsers)
             {
-                <div class="review-card">
-
-                    <div class="review-user">@item.Username</div>
-
-                    <div class="review-stars">
+                <div style="border:1px solid #ccc; border-radius:8px; padding:15px; margin:10px 0;">
+                    <strong>@item.Username</strong>
+                    <div style="color:gold; font-size:18px;">
                         @for (int i = 1; i <= 5; i++)
                         {
-                            if (i <= (int)item.Review.Rating)
+                            if (i <= item.Review.Rating)
                             {
                                 <span>⭐</span>
                             }
                             else
                             {
-                                <span style="color:#333;">☆</span>
+                                <span>☆</span>
                             }
                         }
                     </div>
-
-                    <div class="review-text">
-                        @item.Review.ReviewText
-                    </div>
-
+                    <p>@item.Review.ReviewText</p>
                 </div>
             }
         }
-
-    </div>
 
     <footer class="footer">
         &copy; 2026 GameSphere |

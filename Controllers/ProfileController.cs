@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
 using GameSwap.Data;
-using GameSwap.Models;
+using gameshare.Models;
 using System.Linq;
 using System;
 

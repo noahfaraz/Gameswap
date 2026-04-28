@@ -14,7 +14,6 @@ namespace gameshare.Controllers
             _context = context;
         }
 
-        // GET: /Account/Register
         public IActionResult Register()
         {
             return View();
@@ -26,12 +25,23 @@ namespace gameshare.Controllers
         {
             if (ModelState.IsValid)
             {
-                _context.Users.Add(user);
-                _context.SaveChanges();
-                return RedirectToAction("Login");
+                try
+                {
+                    _context.Users.Add(user);
+                    _context.SaveChanges();
+
+                    return RedirectToAction("Login");
+                }
+                catch (Microsoft.EntityFrameworkCore.DbUpdateException)
+                {
+                    ModelState.AddModelError("Username", "Username already exists");
+                    return View(user);
+                }
             }
             return View(user);
+
         }
+
 
         // GET: /Account/Login
         public IActionResult Login()
@@ -62,6 +72,8 @@ namespace gameshare.Controllers
         // GET: /Account/Logout
         public IActionResult Logout()
         {
+            HttpContext.Session.Clear();
+
             return RedirectToAction("Login");
         }
     }

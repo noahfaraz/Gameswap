@@ -23,11 +23,12 @@ namespace gameshare.Controllers
                 .Where(r => r.GameID == id)
                 .ToList();
 
-            var reviewsWithUsers = reviews.Select(r => new
+            var reviewsWithUsers = reviews.Select(r => new ReviewViewModel
             {
                 Review = r,
                 Username = _context.Users
-                    .FirstOrDefault(u => u.UserID == r.UserID)?.Username ?? "Unknown"
+                    .FirstOrDefault(u => u.UserID == r.UserID)
+                    .Username ?? "Unknown"
             }).ToList();
 
             ViewBag.Game = game;
@@ -37,7 +38,7 @@ namespace gameshare.Controllers
                 : 0;
 
             return View(reviews);
-        }   
+        }
 
         // GET: /Reviews/Add/5
         public IActionResult Add(int id)
