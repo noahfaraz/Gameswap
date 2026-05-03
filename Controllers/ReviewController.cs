@@ -58,6 +58,13 @@ namespace gameshare.Controllers
                 ViewBag.Error = "Review text cannot be empty!";
                 return View();
             }
+
+            if (review.ReviewText.Length > 1000)
+            {
+                ViewBag.GameID = review.GameID;
+                ViewBag.Error = "Review text cannot exceed 1000 characters!";
+                return View();
+            }
             _context.Reviews.Add(review);
             _context.SaveChanges();
             return RedirectToAction("Game", new { id = review.GameID });

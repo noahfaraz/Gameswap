@@ -1,4 +1,12 @@
-﻿@{
+﻿@if (ViewBag.Error != null)
+{
+    <div style="background:rgba(255,0,110,0.1); border:1px solid rgba(255,0,110,0.3); 
+                color:#ff006e; padding:12px 16px; border-radius:2px; 
+                font-size:13px; letter-spacing:1px; margin-bottom:20px; text-align:center;">
+        ⚠ @ViewBag.Error
+    </div>
+}
+@{
     Layout = null;
     var games = ViewBag.Games as List<gameshare.Models.Game>;
 }

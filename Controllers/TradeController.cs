@@ -50,6 +50,21 @@ namespace gameshare.Controllers
             int? userId = HttpContext.Session.GetInt32("UserID");
             if (userId == null) return RedirectToAction("Login", "Account");
 
+            if (string.IsNullOrWhiteSpace(listing.WantedGameTitle))
+            {
+                ViewBag.Error = "Please enter the game you want!";
+                ViewBag.Games = _context.Games.ToList();
+                return View(listing);
+            }
+
+            if (string.IsNullOrWhiteSpace(listing.Location))
+            {
+                ViewBag.Error = "Location is required!";
+                ViewBag.Games = _context.Games.ToList();
+                return View(listing);
+            }
+
+
             listing.UserID = userId.Value;
             listing.Status = "Open";
             listing.DateCreated = DateTime.Now;
