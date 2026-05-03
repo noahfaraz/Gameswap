@@ -1,0 +1,64 @@
+﻿@{
+    Layout = null;
+    var results = ViewBag.Results as List<gameshare.Models.User>;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>GameSphere | Search</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --neon-cyan: #00f5ff; --neon-pink: #ff006e; --dark-bg: #050510; --card-bg: rgba(10,10,30,.92); }
+        body { background: var(--dark-bg); color: white; font-family: 'Rajdhani',sans-serif; min-height: 100vh; }
+        body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(0,245,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,.03) 1px,transparent 1px); background-size: 50px 50px; animation: gridMove 20s linear infinite; z-index: 0; }
+        @@keyframes gridMove { 0% { transform: translateY(0); } 100% { transform: translateY(50px); } }
+        .navbar { position: relative; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 1px solid rgba(0,245,255,.15); background: rgba(5,5,16,0.8); backdrop-filter: blur(10px); }
+        .brand { color: var(--neon-cyan); text-decoration: none; font-family: 'Orbitron',monospace; font-size: 20px; letter-spacing: 4px; }
+        .links { list-style: none; display: flex; gap: 28px; }
+        .links a { text-decoration: none; color: rgba(0,245,255,.7); font-size: 12px; letter-spacing: 3px; text-transform: uppercase; }
+        .links a:hover { color: var(--neon-cyan); }
+        .container { max-width: 800px; margin: auto; padding: 60px 40px; position: relative; z-index: 1; }
+        .page-title { font-family: 'Orbitron',monospace; font-size: 1rem; color: var(--neon-cyan); letter-spacing: 4px; border-left: 3px solid var(--neon-pink); padding-left: 14px; margin-bottom: 30px; }
+        .user-card { background: var(--card-bg); border: 1px solid rgba(0,245,255,.15); border-radius: 4px; padding: 20px 24px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; transition: all 0.3s; }
+        .user-card:hover { border-color: var(--neon-cyan); box-shadow: 0 0 20px rgba(0,245,255,.1); }
+        .username { font-family: 'Orbitron',monospace; font-size: 0.9rem; color: white; letter-spacing: 2px; }
+        .view-btn { padding: 8px 18px; background: transparent; border: 1px solid var(--neon-pink); color: var(--neon-pink); font-family: 'Orbitron',monospace; font-size: 10px; letter-spacing: 2px; text-decoration: none; border-radius: 2px; transition: all 0.3s; }
+        .view-btn:hover { background: var(--neon-pink); color: #000; }
+        .empty-state { text-align: center; padding: 60px; color: rgba(255,255,255,.2); font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/Home/Index" class="brand">GAMESPHERE</a>
+        <ul class="links">
+            <li><a href="/Home/Index">Home</a></li>
+            <li><a href="/Games/Index">Games</a></li>
+            <li><a href="/Trade/Index">Trades</a></li>
+            <li><a href="/Profile/Index">Profile</a></li>
+            <li><a href="/Account/Logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="page-title">Search Results for "@ViewBag.Query"</div>
+
+        @if (results != null && results.Count > 0)
+        {
+            @foreach (var user in results)
+            {
+                <div class="user-card">
+                    <span class="username">@user.Username</span>
+                    <a href="/Profile/PublicProfile/@user.UserID" class="view-btn">View Profile →</a>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-state">No users found for "@ViewBag.Query"</div>
+        }
+    </div>
+</body>
+</html>

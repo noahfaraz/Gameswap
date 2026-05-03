@@ -14,6 +14,8 @@ namespace GameSwap.Data
         public DbSet<Game> Games { get; set; }
         public DbSet<Review> Reviews { get; set; }
         public DbSet<SavedGame> SavedGames { get; set; }
+        public DbSet<TradeListing> TradeListings { get; set; }
+        public DbSet<TradeOffer> TradeOffers { get; set; }
 
     }
 }

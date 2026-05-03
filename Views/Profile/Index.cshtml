@@ -188,7 +188,11 @@
                     text-decoration: none;
                 }
     </style>
+
+
 </head>
+
+
 
 <body>
 
@@ -198,6 +202,7 @@
         <ul class="links">
             <li><a href="/Home/Index">Home</a></li>
             <li><a href="/Games/Index">Games</a></li>
+            <li><a href="/Trade/Index">Trades</a></li>
             <li><a href="/Profile/Index">Profile</a></li>
             <li><a href="/Account/Logout">Logout</a></li>
         </ul>
@@ -260,6 +265,33 @@
         }
 
     </div>
+
+    @{
+        var completedTrades = ViewBag.CompletedTrades as List<gameshare.Models.TradeListing>;
+        var games = ViewBag.Games as List<gameshare.Models.Game>;
+    }
+
+    <h2 class="section-title">Completed Trades</h2>
+
+    @if (completedTrades != null && completedTrades.Count > 0)
+    {
+        <div class="grid">
+            @foreach (var trade in completedTrades)
+            {
+                var offeredGame = games?.FirstOrDefault(g => g.GameID == trade.OfferedGameID);
+                <div class="card">
+                    <h3>@(offeredGame?.Title ?? "Unknown")</h3>
+                    <p>Wanted: @trade.WantedGameTitle</p>
+                    <p>Location: @trade.Location</p>
+                    <p>Closed: @trade.DateCreated.ToShortDateString()</p>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty">No completed trades yet.</div>
+    }
 
     <footer class="footer">
         &copy; 2026 GameSphere |

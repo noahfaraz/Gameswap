@@ -5,7 +5,7 @@ using gameshare.Models;
 using System.Linq;
 using System;
 
-namespace GameSwap.Controllers
+namespace gameshare.Controllers
 {
     public class ProfileController : Controller
     {
@@ -54,8 +54,26 @@ namespace GameSwap.Controllers
                     })
                 .ToList();
 
+   
+
             ViewBag.SavedGames = savedGames;
             ViewBag.Reviews = reviews;
+
+            var acceptedOfferTradeIds = _context.TradeOffers
+    .Where(o => o.OfferedByUserID == userId && o.Status == "Accepted")
+    .Select(o => o.TradeID)
+    .ToList();
+
+            var completedTrades = _context.TradeListings
+                .Where(t => t.Status == "Closed" &&
+                           (t.UserID == userId || acceptedOfferTradeIds.Contains(t.TradeID)))
+                .ToList();
+
+            ViewBag.CompletedTrades = completedTrades;
+            ViewBag.Games = _context.Games.ToList();
+
+
+
 
             return View();
         }
@@ -87,6 +105,33 @@ namespace GameSwap.Controllers
 
             return RedirectToAction("Index");
         }
+
+
+        public IActionResult PublicProfile(int id)
+        {
+            var user = _context.Users.FirstOrDefault(u => u.UserID == id);
+            if (user == null) return NotFound();
+
+            var reviews = _context.Reviews
+                .Where(r => r.UserID == id)
+                .Join(_context.Games, r => r.GameID, g => g.GameID,
+                    (r, g) => new { g.Title, r.Rating, r.ReviewText })
+                .ToList();
+
+            var savedGames = _context.SavedGames
+                .Where(s => s.UserID == id)
+                .Join(_context.Games, s => s.GameID, g => g.GameID,
+                    (s, g) => new { g.Title, g.Platform, g.ImagePath })
+                .ToList();
+
+            ViewBag.ProfileUser = user;
+            ViewBag.Reviews = reviews;
+            ViewBag.SavedGames = savedGames;
+
+            return View(); 
+
+        }
+
 
         [HttpPost]
         public IActionResult UnsaveGame(int id)

@@ -1,4 +1,8 @@
-﻿@model List<gameshare.Models.Review>
+﻿@{
+    Layout = null;
+}
+
+@model List<gameshare.Models.ReviewViewModel>
 @{
     var game = ViewBag.Game as gameshare.Models.Game;
     var avgRating = (double)(ViewBag.AverageRating ?? 0.0);
@@ -241,6 +245,7 @@
         <ul class="links">
             <li><a href="/Home/Index">Home</a></li>
             <li><a href="/Games/Index">Games</a></li>
+            <li><a href="/Trade/Index">Trades</a></li>
             <li><a href="/Profile/Index">Profile</a></li>
             <li><a href="/Account/Logout">Logout</a></li>
         </ul>

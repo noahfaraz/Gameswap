@@ -1,0 +1,90 @@
+﻿@{
+    Layout = null;
+}
+
+@model List<gameshare.Models.TradeListing>
+@{
+    var games = ViewBag.Games as List<gameshare.Models.Game>;
+    var users = ViewBag.Users as List<gameshare.Models.User>;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>GameSphere | Trades</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+            * { margin: 0; padding: 0; box-sizing: border-box; }
+            :root { --neon-cyan: #00f5ff; --neon-pink: #ff006e; --neon-purple: #7b00ff; --dark-bg: #050510; --card-bg: rgba(10,10,30,.92); }
+            body { background: var(--dark-bg); color: white; font-family: 'Rajdhani',sans-serif; min-height: 100vh; }
+            body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(0,245,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,.03) 1px,transparent 1px); background-size: 50px 50px; animation: gridMove 20s linear infinite; z-index: 0; }
+            @@keyframes gridMove { 0% { transform: translateY(0); } 100% { transform: translateY(50px); } }
+            .navbar { position: relative; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 1px solid rgba(0,245,255,.15); }
+            .brand { color: var(--neon-cyan); text-decoration: none; font-family: 'Orbitron',monospace; font-size: 20px; letter-spacing: 4px; }
+            .links { list-style: none; display: flex; gap: 28px; }
+            .links a { text-decoration: none; color: rgba(0,245,255,.7); font-size: 12px; letter-spacing: 3px; text-transform: uppercase; }
+            .links a:hover { color: var(--neon-cyan); }
+            .container { max-width: 1100px; margin: auto; padding: 60px 40px; position: relative; z-index: 1; }
+            .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+            .page-title { font-family: 'Orbitron',monospace; font-size: 1.5rem; color: var(--neon-cyan); letter-spacing: 4px; border-left: 3px solid var(--neon-pink); padding-left: 14px; }
+            .btn { padding: 12px 24px; font-family: 'Orbitron',monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; cursor: pointer; border-radius: 2px; transition: all 0.3s; }
+            .btn-cyan { background: transparent; border: 1px solid var(--neon-cyan); color: var(--neon-cyan); }
+            .btn-cyan:hover { background: var(--neon-cyan); color: #000; }
+            .btn-pink { background: transparent; border: 1px solid var(--neon-pink); color: var(--neon-pink); }
+            .btn-pink:hover { background: var(--neon-pink); color: #000; }
+            .trade-grid { display: flex; flex-wrap: wrap; gap: 20px; }
+            .trade-card { background: var(--card-bg); border: 1px solid rgba(0,245,255,.15); border-radius: 6px; padding: 20px; width: 320px; transition: all 0.3s; }
+            .trade-card:hover { border-color: var(--neon-cyan); box-shadow: 0 0 20px rgba(0,245,255,.1); }
+            .trade-card h3 { font-family: 'Orbitron',monospace; font-size: 0.85rem; color: var(--neon-cyan); letter-spacing: 2px; margin-bottom: 12px; }
+            .trade-info { font-size: 0.9rem; color: #aaa; margin-bottom: 8px; }
+            .trade-info span { color: white; font-weight: 600; }
+            .trade-meta { font-size: 0.75rem; color: rgba(0,245,255,.4); letter-spacing: 1px; margin-top: 12px; margin-bottom: 16px; }
+            .empty-state { text-align: center; padding: 60px; color: rgba(255,255,255,.2); font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/Home/Index" class="brand">GAMESPHERE</a>
+        <ul class="links">
+            <li><a href="/Home/Index">Home</a></li>
+            <li><a href="/Games/Index">Games</a></li>
+            <li><a href="/Trade/Index">Trades</a></li>
+            <li><a href="/Profile/Index">Profile</a></li>
+            <li><a href="/Account/Logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <div class="page-title">Active Trades</div>
+            <a href="/Trade/Create" class="btn btn-cyan">+ New Trade</a>
+        </div>
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="empty-state">No active trades yet. Be the first to list one!</div>
+        }
+        else
+        {
+            <div class="trade-grid">
+                @foreach (var trade in Model)
+                {
+                    var offeredGame = games?.FirstOrDefault(g => g.GameID == trade.OfferedGameID);
+                    var tradeUser = users?.FirstOrDefault(u => u.UserID == trade.UserID);
+
+                    <div class="trade-card">
+                        <h3>@(offeredGame?.Title ?? "Unknown Game")</h3>
+                        <div class="trade-info">Offering: <span>@(offeredGame?.Title ?? "?")</span></div>
+                        <div class="trade-info">Wants: <span>@trade.WantedGameTitle</span></div>
+                        <div class="trade-info">Location: <span>@trade.Location</span></div>
+                        <div class="trade-info">Posted by: <span>@(tradeUser?.Username ?? "Unknown")</span></div>
+                        <div class="trade-meta">@trade.DateCreated.ToString("MMM dd, yyyy")</div>
+                        <a href="/Trade/Details/@trade.TradeID" class="btn btn-pink">View & Offer</a>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</body>
+</html>

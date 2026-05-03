@@ -37,7 +37,7 @@ namespace gameshare.Controllers
                 ? Math.Round(reviews.Average(r => r.Rating), 1)
                 : 0;
 
-            return View(reviews);
+            return View(reviewsWithUsers);
         }
 
         // GET: /Reviews/Add/5
@@ -51,6 +51,13 @@ namespace gameshare.Controllers
         [HttpPost]
         public IActionResult Add(Review review)
         {
+
+            if (string.IsNullOrWhiteSpace(review.ReviewText))
+            {
+                ViewBag.GameID = review.GameID;
+                ViewBag.Error = "Review text cannot be empty!";
+                return View();
+            }
             _context.Reviews.Add(review);
             _context.SaveChanges();
             return RedirectToAction("Game", new { id = review.GameID });
