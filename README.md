@@ -57,7 +57,7 @@ The user launches trades by providing:
 
 The original user who posted the trade can then accept trade offer that they recieve from other users
 
-### ❤️ Save Games
+###  Save Games
 
 Users can save games to their personal collection for quick access later.
 
